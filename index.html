@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -108,13 +108,13 @@
                 <div class="relative z-10 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-semibold bg-white/20 px-2.5 py-1 rounded-full">ภารกิจรายวัน (Voice-Only)</span>
-                        <span class="text-xs font-bold" id="dash-progress-pct">0/3 เสร็จแล้ว</span>
+                        <span class="text-xs font-bold" id="dash-progress-pct">0/2 เสร็จแล้ว</span>
                     </div>
                     <h3 class="text-lg font-bold leading-snug" id="dash-hero-title">พร้อมฝึกพูด Day 1 หรือยัง?</h3>
                     <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
                         <div id="dash-progress-bar" class="h-full bg-emerald-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
                     </div>
-                    <p class="text-[11px] text-indigo-100">ใช้เสียงพูดโต้ตอบ AI 10 รอบ + ฝึกออกเสียง + แบบทดสอบสั้น</p>
+                    <p class="text-[11px] text-indigo-100">ใช้เสียงพูดโต้ตอบ AI 10 รอบ + แบบทดสอบ 10 ข้อ</p>
                 </div>
                 <div class="absolute -right-8 -bottom-10 w-36 h-36 bg-white/10 rounded-full blur-xl"></div>
             </div>
@@ -128,7 +128,7 @@
                 <button onclick="openSettings()" class="text-indigo-600 font-bold">ตั้งค่า AI</button>
             </div>
 
-            <!-- 3 Daily Steps -->
+            <!-- 2 Daily Steps -->
             <div class="space-y-2.5">
                 <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">ขั้นตอนการฝึกวันนี้</h3>
 
@@ -146,30 +146,16 @@
                     <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                 </button>
 
-                <button onclick="switchTab('pron')" class="w-full text-left bg-white p-4 rounded-2xl border border-slate-200 shadow-sm active:scale-[0.99] transition flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-wave-square"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h4 class="font-bold text-slate-900 text-sm">2. ฝึกออกเสียง</h4>
-                            <span id="badge-pron" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0/4 ประโยค</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500 mt-0.5 truncate">ฟังปกติ (1.0x) / ช้า (0.75x) แล้วพูดตาม</p>
-                    </div>
-                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
-                </button>
-
                 <button onclick="switchTab('quiz')" class="w-full text-left bg-white p-4 rounded-2xl border border-slate-200 shadow-sm active:scale-[0.99] transition flex items-center gap-3.5">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
                         <i class="fa-solid fa-clipboard-check"></i>
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-2">
-                            <h4 class="font-bold text-slate-900 text-sm">3. แบบทดสอบสั้น</h4>
+                            <h4 class="font-bold text-slate-900 text-sm">2. แบบทดสอบ (10 ข้อ)</h4>
                             <span id="badge-quiz" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">ยังไม่ทำ</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 mt-0.5 truncate">ปรนัย 5 ข้อ พร้อมเฉลยภาษาไทย</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5 truncate">ปรนัย 10 ข้อ พร้อมเฉลยภาษาไทย</p>
                     </div>
                     <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                 </button>
@@ -241,7 +227,7 @@
                         คุยต่ออีกหน่อย
                     </button>
                     <button onclick="finishChatAndNext()" class="py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs active:scale-95 transition">
-                        ไปฝึกออกเสียง →
+                        ไปทำแบบทดสอบ →
                     </button>
                 </div>
             </div>
@@ -330,38 +316,38 @@
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-slate-700">ผลการออกเสียง</span>
                         <span id="pron-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0%</span>
-                    </div>
-                    <div id="pron-words-diff" class="flex flex-wrap gap-1.5 text-sm font-semibold"></div>
-                    <p class="text-[11px] text-slate-500">ระบบได้ยิน: <span id="pron-heard" class="italic text-slate-700"></span></p>
-                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 text-xs text-indigo-900">
-                        <span class="font-bold"><i class="fa-solid fa-lightbulb text-indigo-600 mr-1"></i> คำแนะนำ:</span>
-                        <span id="pron-tip-text"></span>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <button onclick="movePron(-1)" id="btn-pron-prev" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">ก่อนหน้า</button>
-                    <button onclick="movePron(1)" id="btn-pron-next" class="px-4 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold">ประโยคถัดไป</button>
+                    <button onclick="switchTab('quiz')" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 text-slate-600 text-xs font-bold flex flex-col items-center gap-0.5 active:scale-95 transition shrink-0">
+                        <i class="fa-solid fa-forward-step text-base"></i>
+                        <span>ไปทำข้อสอบ</span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- ================= TAB 4: DAILY QUIZ ================= -->
+        <!-- ================= TAB 3: DAILY QUIZ (10 QUESTIONS) ================= -->
         <section id="tab-quiz" class="hidden fade-in space-y-4">
             <div class="flex items-center justify-between px-1">
                 <div>
-                    <h2 class="text-base font-bold text-slate-900">แบบทดสอบสั้น (5 ข้อ)</h2>
+                    <h2 class="text-base font-bold text-slate-900">แบบทดสอบ (10 ข้อ)</h2>
                     <p class="text-xs text-slate-500" id="quiz-topic-sub">ทบทวนคำศัพท์และบทสนทนาวันนี้</p>
                 </div>
+                <button onclick="generateQuizWithAI()" id="btn-ai-quiz" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold flex items-center gap-1 active:scale-95 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> สร้างใหม่ด้วย AI
+                </button>
+            </div>
+
+            <div id="quiz-loading" class="hidden bg-white rounded-3xl p-8 border border-slate-200 shadow-sm text-center space-y-3">
+                <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto"></div>
+                <p class="text-xs font-bold text-slate-600">กำลังสร้างข้อสอบ 10 ข้อด้วย Gemini AI...</p>
             </div>
 
             <div id="quiz-card" class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
                 <div class="flex items-center justify-between">
-                    <span id="quiz-step-badge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">ข้อที่ 1 / 5</span>
+                    <span id="quiz-step-badge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">ข้อที่ 1 / 10</span>
                     <span id="quiz-score-text" class="text-xs font-bold text-slate-600">คะแนน: 0</span>
                 </div>
                 <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                    <div id="quiz-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 20%"></div>
+                    <div id="quiz-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 10%"></div>
                 </div>
                 <h3 id="quiz-question" class="text-base font-bold text-slate-900 leading-relaxed"></h3>
                 <div id="quiz-options" class="space-y-2.5"></div>
@@ -375,7 +361,7 @@
                 </div>
                 <div>
                     <h3 class="text-xl font-bold text-slate-900">ทำแบบทดสอบเสร็จแล้ว!</h3>
-                    <p id="quiz-final-score" class="text-3xl font-extrabold text-emerald-600 mt-1">5 / 5</p>
+                    <p id="quiz-final-score" class="text-3xl font-extrabold text-emerald-600 mt-1">10 / 10</p>
                 </div>
                 <button onclick="openEvaluationView()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-sm shadow-md">
                     ดูรายงานประเมินผลประจำวัน & ส่ง LINE
@@ -418,12 +404,12 @@
                 </div>
             </div>
 
-            <!-- 4-Pillar Score Card -->
+            <!-- 3-Pillar Score Card -->
             <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
                 <div class="text-center pb-2 border-b border-slate-100">
                     <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">สรุปพัฒนาการวันนี้</span>
                     <p class="text-3xl font-extrabold text-slate-900 mt-2" id="eval-overall">85%</p>
-                    <p class="text-xs text-slate-500">คะแนนประเมินรวม</p>
+                    <p class="text-xs text-slate-500">คะแนนประเมินรวม (3 ด้าน)</p>
                 </div>
                 <div id="eval-bars" class="space-y-3"></div>
             </div>
@@ -448,14 +434,14 @@
     <!-- Bottom Tab Navigation -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg bg-white/95 backdrop-blur-md border-t border-slate-200 bottom-nav-safe z-30">
         <div class="grid grid-cols-5 h-16">
+    <!-- Bottom Tab Navigation (4 Tabs) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg bg-white/95 backdrop-blur-md border-t border-slate-200 bottom-nav-safe z-30">
+        <div class="grid grid-cols-4 h-16">
             <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 text-indigo-600 font-bold text-[10px]">
                 <i class="fa-solid fa-house text-base"></i><span>หน้าแรก</span>
             </button>
             <button onclick="switchTab('chat')" id="nav-chat" class="flex flex-col items-center justify-center gap-1 text-slate-400 font-medium text-[10px]">
                 <i class="fa-solid fa-microphone-lines text-base"></i><span>คุยเสียง</span>
-            </button>
-            <button onclick="switchTab('pron')" id="nav-pron" class="flex flex-col items-center justify-center gap-1 text-slate-400 font-medium text-[10px]">
-                <i class="fa-solid fa-wave-square text-base"></i><span>ออกเสียง</span>
             </button>
             <button onclick="switchTab('quiz')" id="nav-quiz" class="flex flex-col items-center justify-center gap-1 text-slate-400 font-medium text-[10px]">
                 <i class="fa-solid fa-clipboard-check text-base"></i><span>แบบทดสอบ</span>
@@ -983,7 +969,6 @@
                 state.dayProgress[day] = {
                     chatTurns: 0,
                     chatCompleted: false,
-                    pronDone: [],
                     quizScore: null,
                     chatHistory: []
                 };
@@ -1021,8 +1006,8 @@
             stopAllMic();
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-            ['home', 'chat', 'pron', 'quiz', 'words', 'eval'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+            ['home', 'chat', 'quiz', 'words', 'eval'].forEach(t => {
+                document.getElementById(`tab-${t}`)?.classList.toggle('hidden', t !== tab);
                 const nav = document.getElementById(`nav-${t}`);
                 if (nav) {
                     nav.classList.toggle('text-indigo-600', t === tab);
@@ -1034,7 +1019,6 @@
 
             if (tab === 'home') renderDashboard();
             if (tab === 'chat') initChatView();
-            if (tab === 'pron') initPronView();
             if (tab === 'quiz') initQuizView();
             if (tab === 'words') renderWordsAndBadges();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1067,14 +1051,12 @@
             document.getElementById('btn-next-day').disabled = state.currentDay >= DAILY_TOPICS.length;
 
             const chatDone = prog.chatTurns >= 10 || prog.chatCompleted;
-            const pronTotal = topic.pron.length;
-            const pronDone = prog.pronDone.length >= pronTotal;
             const quizDone = prog.quizScore !== null;
-            const doneCount = [chatDone, pronDone, quizDone].filter(Boolean).length;
+            const doneCount = [chatDone, quizDone].filter(Boolean).length;
 
-            document.getElementById('dash-progress-pct').textContent = `${doneCount}/3 เสร็จแล้ว`;
-            document.getElementById('dash-progress-bar').style.width = `${(doneCount / 3) * 100}%`;
-            document.getElementById('dash-hero-title').textContent = doneCount === 3
+            document.getElementById('dash-progress-pct').textContent = `${doneCount}/2 เสร็จแล้ว`;
+            document.getElementById('dash-progress-bar').style.width = `${(doneCount / 2) * 100}%`;
+            document.getElementById('dash-hero-title').textContent = doneCount === 2
                 ? `เก่งมาก! Day ${state.currentDay} ครบหมดแล้ว`
                 : `พร้อมฝึกพูด Day ${state.currentDay} หรือยัง?`;
 
@@ -1082,12 +1064,8 @@
             bChat.textContent = chatDone ? `✓ ${prog.chatTurns} รอบ` : `${prog.chatTurns}/10 รอบ`;
             bChat.className = chatDone ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
 
-            const bPron = document.getElementById('badge-pron');
-            bPron.textContent = pronDone ? `✓ ${prog.pronDone.length}/${pronTotal}` : `${prog.pronDone.length}/${pronTotal} ประโยค`;
-            bPron.className = pronDone ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
-
             const bQuiz = document.getElementById('badge-quiz');
-            bQuiz.textContent = quizDone ? `✓ ${prog.quizScore}/5` : 'ยังไม่ทำ';
+            bQuiz.textContent = quizDone ? `✓ ${prog.quizScore}/10` : 'ยังไม่ทำ';
             bQuiz.className = quizDone ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
 
             document.getElementById('dash-word-count').textContent = `${state.wordBank.length} คำ`;
@@ -1172,7 +1150,6 @@
             micMode = null;
             document.getElementById('btn-chat-mic')?.classList.remove('recording-pulse', 'from-red-500', 'to-rose-600');
             document.getElementById('chat-mic-label') && (document.getElementById('chat-mic-label').textContent = 'แตะเพื่อพูด');
-            document.getElementById('btn-pron-mic')?.classList.remove('recording-pulse', 'from-red-500', 'to-rose-600');
         }
 
         // ============================================================
@@ -1256,7 +1233,7 @@
         function finishChatAndNext() {
             getProg().chatCompleted = true;
             saveState();
-            switchTab('pron');
+            switchTab('quiz');
         }
 
         function showHint() {
@@ -1399,93 +1376,75 @@ Return strictly JSON:
         }
 
         // ============================================================
-        // 6. PRONUNCIATION PRACTICE
+        // 6. DAILY QUIZ (10 QUESTIONS: Built-in + Gemini AI Generator)
         // ============================================================
-        let pronIdx = 0;
-        let currentPronObj = { en: '', th: '' };
+        const EXTRA_QUIZ_BANK = [
+            { q: "Natural way to ask someone to repeat politely:", opts: ["What?", "Could you say that again, please?", "Repeat.", "Speak loud."], ans: 1, exp: "ใช้ 'Could you say that again, please?' สุภาพและเป็นธรรมชาติมากครับ" },
+            { q: "When you agree strongly with a friend:", opts: ["No way.", "Totally! I agree with you.", "Maybe never.", "Wrong."], ans: 1, exp: "'Totally!' ใช้ตอบเห็นด้วยแบบเป็นกันเองครับ" },
+            { q: "'I'll get back to you soon' means...", opts: ["จะไม่คุยด้วยแล้ว", "เดี๋ยวจะติดต่อกลับไปเร็วๆ นี้", "กลับบ้านแล้ว", "ลืมไปแล้ว"], ans: 1, exp: "get back to someone = ติดต่อกลับไปให้คำตอบ" },
+            { q: "If you need a second to think while speaking:", opts: ["Let me think for a second.", "Stop now.", "Silent.", "Wait me."], ans: 0, exp: "ประโยคช่วยซื้อเวลาคิดอย่างเป็นธรรมชาติครับ" },
+            { q: "'Sounds good to me!' means...", opts: ["เสียงดังไป", "ฟังดูดี/ตกลงตามนั้นเลย", "ไม่ชอบเลย", "ขอเปลี่ยน"], ans: 1, exp: "ใช้ตอบรับข้อเสนอหรือแผนการได้อย่างดีครับ" },
+            { q: "Politely decline an invitation:", opts: ["No.", "I'd love to, but I'm busy tonight.", "Don't ask.", "Never."], ans: 1, exp: "ขึ้นต้นด้วย 'I'd love to, but...' ช่วยให้การปฏิเสธดูนุ่มนวลครับ" },
+            { q: "'By the way' is used to...", opts: ["จบการสนทนา", "เปลี่ยนเรื่องหรือเสริมประเด็นใหม่", "ขอโทษ", "ขอบคุณ"], ans: 1, exp: "by the way = ว่าแต่... / อีกอย่างนะ" },
+            { q: "When you finally understand something:", opts: ["That makes sense!", "No sense.", "Hard.", "Stop."], ans: 0, exp: "'That makes sense!' = เข้าใจแล้ว/สมเหตุสมผลเลย" },
+            { q: "'No worries!' means...", opts: ["ระวังตัวด้วย", "ไม่เป็นไรเลย/ไม่ต้องกังวล", "กังวลมาก", "รีบหน่อย"], ans: 1, exp: "ใช้ตอบรับคำขอบคุณหรือคำขอโทษแบบเป็นกันเอง" },
+            { q: "Ask for a friend's opinion:", opts: ["What do you think?", "Think now.", "You say.", "Tell."], ans: 0, exp: "ประโยคมาตรฐานสำหรับถามความคิดเห็นครับ" }
+        ];
 
-        function initPronView() {
-            const topic = getTopic();
-            document.getElementById('pron-topic-sub').textContent = `Day ${state.currentDay}: ${topic.th}`;
-            pronIdx = 0;
-            renderPron();
-        }
-
-        function renderPron() {
-            const topic = getTopic();
-            currentPronObj = topic.pron[pronIdx];
-            document.getElementById('pron-counter-badge').textContent = `${pronIdx + 1} / ${topic.pron.length}`;
-            document.getElementById('pron-target-en').textContent = `"${currentPronObj.en}"`;
-            document.getElementById('pron-target-th').textContent = `คำแปล: ${currentPronObj.th}`;
-            document.getElementById('pron-result').classList.add('hidden');
-            document.getElementById('btn-pron-prev').disabled = pronIdx === 0;
-            document.getElementById('btn-pron-next').textContent = pronIdx === topic.pron.length - 1 ? 'ไปทำแบบทดสอบ →' : 'ประโยคถัดไป';
-        }
-
-        function movePron(d) {
-            const topic = getTopic();
-            if (d === 1 && pronIdx === topic.pron.length - 1) { switchTab('quiz'); return; }
-            pronIdx = Math.max(0, Math.min(topic.pron.length - 1, pronIdx + d));
-            renderPron();
-        }
-
-        function togglePronMic() {
-            if (!SpeechRecognition) { showToast('กรุณาเปิดผ่าน Safari บน iPhone หรือ Chrome ครับ', 'warning'); return; }
-            if (micActive && micMode === 'pron') { stopAllMic(); return; }
-            stopAllMic();
-            recognition = new SpeechRecognition();
-            recognition.lang = 'en-US';
-            recognition.interimResults = false;
-            micActive = true;
-            micMode = 'pron';
-            document.getElementById('btn-pron-mic').classList.add('recording-pulse', 'from-red-500', 'to-rose-600');
-            recognition.onresult = (e) => evalPron(e.results[0][0].transcript);
-            recognition.onerror = () => { showToast('ไม่ได้ยินเสียง ลองใหม่อีกครั้งนะครับ', 'warning'); stopAllMic(); };
-            recognition.onend = () => stopAllMic();
-            recognition.start();
-        }
-
-        function evalPron(spoken) {
-            const clean = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, '').split(/\s+/).filter(Boolean);
-            const target = currentPronObj.en.split(/\s+/);
-            const heard = clean(spoken);
-            let okCount = 0;
-            const diff = document.getElementById('pron-words-diff');
-            diff.innerHTML = '';
-            target.forEach(w => {
-                const ok = heard.includes(w.toLowerCase().replace(/[^a-z0-9']/g, ''));
-                if (ok) okCount++;
-                const sp = document.createElement('span');
-                sp.textContent = w;
-                sp.className = ok ? 'px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200' : 'px-2 py-0.5 rounded-lg bg-red-100 text-red-700 border border-red-200';
-                diff.appendChild(sp);
-            });
-            const pct = Math.round((okCount / target.length) * 100);
-            document.getElementById('pron-result').classList.remove('hidden');
-            document.getElementById('pron-heard').textContent = `"${spoken}"`;
-            document.getElementById('pron-score-badge').textContent = `ความแม่นยำ ${pct}%`;
-            document.getElementById('pron-tip-text').textContent = pct >= 80 ? 'ออกเสียงชัดมากครับ! ทำได้ดีเยี่ยม' : 'ลองกดฟังแบบช้า (0.75x) แล้วเน้นคำสีแดงอีกครั้งนะครับ';
-            const prog = getProg();
-            if (pct >= 60 && !prog.pronDone.includes(pronIdx)) {
-                prog.pronDone.push(pronIdx);
-                addXP(10);
-                saveState();
-            }
-        }
-
-        // ============================================================
-        // 7. DAILY QUIZ (Built-in Question Bank)
-        // ============================================================
         let quizList = [];
         let quizIdx = 0;
         let quizScore = 0;
         let quizAnswered = false;
 
+        function buildTenQuestionQuiz(topic) {
+            const base = [...(topic.quiz || [])];
+            const existingQs = new Set(base.map(x => x.q));
+            for (const extra of EXTRA_QUIZ_BANK) {
+                if (base.length >= 10) break;
+                if (!existingQs.has(extra.q)) {
+                    base.push(extra);
+                    existingQs.add(extra.q);
+                }
+            }
+            return base.slice(0, 10);
+        }
+
         function initQuizView() {
             const topic = getTopic();
-            document.getElementById('quiz-topic-sub').textContent = `Day ${state.currentDay}: ${topic.th}`;
-            quizList = [...topic.quiz];
+            document.getElementById('quiz-topic-sub').textContent = `Day ${state.currentDay}: ${topic.th} (10 ข้อ)`;
+            quizList = buildTenQuestionQuiz(topic);
             resetQuiz();
+        }
+
+        async function generateQuizWithAI() {
+            const topic = getTopic();
+            if (!state.apiKey) {
+                showToast('ยังไม่ได้ใส่ API Key — ใช้คลังข้อสอบ 10 ข้อในตัวแอปครับ', 'info');
+                initQuizView();
+                return;
+            }
+            document.getElementById('quiz-card').classList.add('hidden');
+            document.getElementById('quiz-summary').classList.add('hidden');
+            document.getElementById('quiz-loading').classList.remove('hidden');
+            try {
+                const prompt = `Create 10 multiple-choice English quiz questions for a 3rd-year Thai university student about daily conversation topic: "${topic.en}" (${topic.th}).
+Return strictly a JSON array of 10 objects:
+[{"q":"question in English","opts":["A","B","C","D"],"ans":0,"exp":"short explanation in Thai"}]`;
+                const raw = await callGemini(prompt, true);
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length >= 5) {
+                    quizList = parsed.slice(0, 10);
+                    showToast('สร้างข้อสอบ 10 ข้อใหม่ด้วย AI สำเร็จ!', 'success');
+                } else {
+                    throw new Error('INVALID_FORMAT');
+                }
+            } catch (e) {
+                quizList = buildTenQuestionQuiz(topic);
+                showToast('เชื่อมต่อ AI ไม่ได้ ใช้คลังข้อสอบ 10 ข้อในตัวแทนครับ', 'warning');
+            } finally {
+                document.getElementById('quiz-loading').classList.add('hidden');
+                resetQuiz();
+            }
         }
 
         function resetQuiz() {
@@ -1542,7 +1501,7 @@ Return strictly JSON:
             if (quizIdx < quizList.length - 1) { quizIdx++; renderQuizQ(); }
             else {
                 getProg().quizScore = quizScore;
-                addXP(quizScore * 10);
+                addXP(quizScore * 5);
                 saveState();
                 document.getElementById('quiz-card').classList.add('hidden');
                 document.getElementById('quiz-summary').classList.remove('hidden');
@@ -1551,41 +1510,7 @@ Return strictly JSON:
         }
 
         // ============================================================
-        // 8. WORD BANK & BADGES
-        // ============================================================
-        function renderWordsAndBadges() {
-            const bg = document.getElementById('badges-grid');
-            bg.innerHTML = '';
-            ALL_BADGES.forEach(b => {
-                const earned = state.badges.includes(b.id);
-                bg.innerHTML += `
-                    <div class="p-3 rounded-2xl border ${earned ? 'border-indigo-200 bg-white' : 'border-slate-100 bg-slate-50 opacity-50'} flex items-center gap-2.5">
-                        <div class="w-10 h-10 rounded-xl ${b.color} flex items-center justify-center shrink-0"><i class="fa-solid ${b.icon}"></i></div>
-                        <div class="min-w-0">
-                            <p class="text-xs font-bold text-slate-900 truncate">${b.title}</p>
-                            <p class="text-[10px] text-slate-500 truncate">${b.desc}</p>
-                        </div>
-                    </div>`;
-            });
-
-            document.getElementById('wordbank-total').textContent = `${state.wordBank.length} คำ`;
-            const wl = document.getElementById('wordbank-list');
-            wl.innerHTML = state.wordBank.length === 0
-                ? '<p class="text-xs text-slate-400 text-center py-4">ยังไม่มีคำศัพท์ ลองเข้าไปคุยกับ AI เพื่อสะสมคำศัพท์ใหม่นะครับ</p>'
-                : state.wordBank.map(w => `
-                    <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div>
-                            <p class="text-sm font-bold text-slate-900">${esc(w.en)}</p>
-                            <p class="text-xs text-slate-500">${esc(w.th)} • Day ${w.day}</p>
-                        </div>
-                        <button onclick="speakText('${w.en.replace(/'/g, "\\'")}', 0.9)" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-indigo-600 flex items-center justify-center">
-                            <i class="fa-solid fa-volume-high text-xs"></i>
-                        </button>
-                    </div>`).join('');
-        }
-
-        // ============================================================
-        // 9. EVALUATION REPORT & SHARE TO LINE
+        // 8. EVALUATION REPORT (3 PILLARS) & SHARE TO LINE
         // ============================================================
         function openEvaluationView() {
             switchTab('eval');
@@ -1595,16 +1520,14 @@ Return strictly JSON:
 
             const fluency = Math.min(100, Math.round((prog.chatTurns / 10) * 100));
             const grammar = prog.chatTurns > 0 ? Math.min(95, 70 + prog.chatTurns * 2) : 0;
-            const pron = Math.round((prog.pronDone.length / topic.pron.length) * 100);
-            const quiz = prog.quizScore !== null ? Math.round((prog.quizScore / 5) * 100) : 0;
-            const overall = Math.round((fluency + grammar + pron + quiz) / 4);
+            const quiz = prog.quizScore !== null ? Math.round((prog.quizScore / 10) * 100) : 0;
+            const overall = Math.round((fluency + grammar + quiz) / 3);
 
             document.getElementById('eval-overall').textContent = `${overall}%`;
             const pillars = [
                 { label: 'ความคล่องแคล่ว (Fluency)', val: fluency, color: 'bg-indigo-600' },
                 { label: 'ไวยากรณ์ & คำศัพท์ (Grammar & Vocab)', val: grammar, color: 'bg-blue-500' },
-                { label: 'การออกเสียง (Pronunciation)', val: pron, color: 'bg-purple-600' },
-                { label: 'ความเข้าใจ (Daily Quiz)', val: quiz, color: 'bg-emerald-500' }
+                { label: 'ความเข้าใจ (Daily Quiz 10 ข้อ)', val: quiz, color: 'bg-emerald-500' }
             ];
             document.getElementById('eval-bars').innerHTML = pillars.map(p => `
                 <div class="space-y-1">
@@ -1613,8 +1536,8 @@ Return strictly JSON:
                 </div>`).join('');
 
             document.getElementById('eval-feedback-text').textContent = overall >= 80
-                ? 'ยอดเยี่ยมมากครับ! พูดโต้ตอบได้ต่อเนื่องเป็นธรรมชาติ ออกเสียงชัดเจน และเข้าใจเนื้อหาวันนี้ได้ดีมาก พร้อมลุยวันถัดไปได้เลยครับ'
-                : (fluency < 100 ? 'แนะนำให้ลองกลับไปพูดโต้ตอบกับ AI ให้ครบ 10 รอบเพื่อฝึกความคล่องแคล่วและความมั่นใจเพิ่มขึ้นนะครับ' : 'ลองกดฟังแบบช้า (0.75x) ในโหมดฝึกออกเสียงและทบทวนคำศัพท์ในคลังคำศัพท์เพิ่มอีกนิดครับ');
+                ? 'ยอดเยี่ยมมากครับ! พูดโต้ตอบได้ต่อเนื่องเป็นธรรมชาติ และทำแบบทดสอบ 10 ข้อได้ดีมาก พร้อมลุยวันถัดไปได้เลยครับ'
+                : (fluency < 100 ? 'แนะนำให้ลองกลับไปพูดโต้ตอบกับ AI ให้ครบ 10 รอบเพื่อฝึกความคล่องแคล่วและความมั่นใจเพิ่มขึ้นนะครับ' : 'ลองทบทวนคำศัพท์ในคลังคำศัพท์แล้วลองทำแบบทดสอบ 10 ข้อใหม่อีกครั้งครับ');
         }
 
         async function shareToLine() {
@@ -1622,13 +1545,11 @@ Return strictly JSON:
             const prog = getProg();
             const fluency = Math.min(100, Math.round((prog.chatTurns / 10) * 100));
             const grammar = prog.chatTurns > 0 ? Math.min(95, 70 + prog.chatTurns * 2) : 0;
-            const pron = Math.round((prog.pronDone.length / topic.pron.length) * 100);
-            const quizText = prog.quizScore !== null ? `${prog.quizScore}/5` : 'ยังไม่ได้ทำ';
+            const quizText = prog.quizScore !== null ? `${prog.quizScore}/10` : 'ยังไม่ได้ทำ';
             const msg = `📊 สรุปการฝึก EngApp — Day ${state.currentDay}
 หัวข้อ: ${topic.th} (${topic.en})
 🗣️ สนทนาด้วยเสียง: ${prog.chatTurns}/10 รอบ (${fluency}%)
 📚 ไวยากรณ์ & คำศัพท์: ${grammar}%
-🎙️ ฝึกออกเสียง: ผ่าน ${prog.pronDone.length}/${topic.pron.length} ประโยค (${pron}%)
 📝 แบบทดสอบ: ${quizText}
 🔥 ฝึกต่อเนื่อง: ${state.streak} วัน`;
 
